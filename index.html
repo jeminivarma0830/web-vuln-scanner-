@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Vulnerability Scanner</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Animated grid background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        SECURITY TOOL v1.0
+      </div>
+      <h1 class="site-title">Web Vulnerability<br><span class="accent">Scanner</span></h1>
+      <p class="site-desc">Audit any website for security headers, SSL issues, open redirects & exposed files.</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="card">
+
+      <!-- Scan Input -->
+      <div class="scan-row">
+        <div class="input-wrap">
+          <span class="input-icon">⬡</span>
+          <input id="urlInput" type="text" placeholder="https://example.com" autocomplete="off" spellcheck="false"/>
+        </div>
+        <button id="scanBtn" onclick="startScan()">
+          <span class="btn-text">Scan</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+      <p id="errorMsg" class="error-msg"></p>
+
+      <!-- Loading -->
+      <div id="loadingSection" class="loading-section hidden">
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+        <p class="loading-text">Running security checks<span class="dots">...</span></p>
+      </div>
+
+      <!-- Summary -->
+      <div id="summarySection" class="summary-section hidden">
+        <div class="summary-card pass">
+          <span id="passCount" class="count">0</span>
+          <label>PASS</label>
+        </div>
+        <div class="summary-card fail">
+          <span id="failCount" class="count">0</span>
+          <label>FAIL</label>
+        </div>
+        <div class="summary-card warn">
+          <span id="warnCount" class="count">0</span>
+          <label>WARN</label>
+        </div>
+        <div class="summary-card error-card">
+          <span id="errorCount" class="count">0</span>
+          <label>ERROR</label>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <h2>Scan Results</h2>
+          <span id="targetUrl" class="target-url"></span>
+        </div>
+        <ul id="resultsList"></ul>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>⚠ Only scan websites you own or have explicit permission to test.</p>
+    </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
